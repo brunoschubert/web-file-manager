@@ -137,7 +137,7 @@
   }
 
   .shad-sheet {
-    @apply pt-0 !important;
+    @apply pt-0 bg-light-400 !important;
   }
   .shad-sheet button,
   .shad-dialog button {
