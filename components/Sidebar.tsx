@@ -1,13 +1,19 @@
 "use client";
 
+import React from "react";
+
 import { avatarPlaceholderUrl, navItems } from "@/constants";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React from "react";
 
-const Sidebar = () => {
+interface Props {
+  fullName: string;
+  email: string;
+}
+
+const Sidebar = ({ fullName, email }: Props) => {
   const pathname = usePathname();
 
   return (
@@ -73,8 +79,8 @@ const Sidebar = () => {
           className="sidebar-user-avatar"
         ></Image>
         <div className="hidden lg:block">
-          {/* <p className="subtitle-2 capitalize">{fullName}</p>
-          <p className="caption">{email}</p> */}
+          <p className="subtitle-2 capitalize">{fullName}</p>
+          <p className="caption">{email}</p>
         </div>
       </div>
     </aside>
