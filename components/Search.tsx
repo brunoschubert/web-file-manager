@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Input } from "./ui/input";
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useDebounce } from "use-debounce";
 import { getFiles } from "@/lib/actions/file.actions";
 import { Models } from "node-appwrite";
 import Thumbnail from "./Thumbnail";
@@ -17,24 +18,26 @@ const Search = () => {
 
   const path = usePathname();
 
+  const [debouncedQuery] = useDebounce(query, 250);
+
   const searchParams = useSearchParams();
 
   const searchQuery = searchParams.get("query") || "";
 
   useEffect(() => {
     const fetchFiles = async () => {
-      if (!query) {
+      if (debouncedQuery.length === 0) {
         setResults([]);
         setOpen(false);
         return router.push(path.replace(searchParams.toString(), ""));
       }
 
-      const files = await getFiles({ searchText: query });
+      const files = await getFiles({ searchText: debouncedQuery });
       setResults(files.documents);
       setOpen(true);
     };
     fetchFiles();
-  }, [query]);
+  }, [debouncedQuery]);
 
   useEffect(() => {
     if (!searchQuery) {
