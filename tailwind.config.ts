@@ -11,33 +11,41 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          100: "#EA6365",
-          DEFAULT: "#FA7275",
+          100: "#8065F5", // Lighter violet / hover
+          DEFAULT: "#5438C8", // Primary violet
         },
         red: "#FF7474",
-        error: "#b80000",
+        error: "#FF626F",
         green: "#3DD9B3",
         blue: "#56B8FF",
-        pink: "#EEA8FD",
+        pink: "#C58AFF",
         orange: "#F9AB72",
+
         light: {
-          100: "#333F4E",
-          200: "#A3B2C7",
-          300: "#F2F5F9",
-          400: "#F2F4F8",
+          100: "#A4AEC9", // Secondary text
+          200: "#7785A6", // Muted text
+          300: "#34415F", // Borders
+          400: "#151E38", // Main content background
         },
+
         dark: {
-          100: "#04050C",
-          200: "#131524",
+          100: "#10172F", // Main application background
+          200: "#F0F0FF", // Primary text
+        },
+
+        surface: {
+          DEFAULT: "#202B49", // Cards and panels
+          elevated: "#283454", // Elevated surfaces
+          input: "#1C2743", // Search and input backgrounds
         },
       },
       fontFamily: {
         poppins: ["var(--font-poppins)"],
       },
       boxShadow: {
-        "drop-1": "0px 10px 30px 0px rgba(66, 71, 97, 0.1)",
-        "drop-2": "0 8px 30px 0 rgba(65, 89, 214, 0.3)",
-        "drop-3": "0 8px 30px 0 rgba(65, 89, 214, 0.1)",
+        "drop-1": "0px 10px 30px 0px rgba(0, 0, 0, 0.20)",
+        "drop-2": "0 8px 30px 0 rgba(84, 56, 200, 0.30)",
+        "drop-3": "0 8px 30px 0 rgba(0, 0, 0, 0.20)",
       },
       borderRadius: {
         lg: "var(--radius)",

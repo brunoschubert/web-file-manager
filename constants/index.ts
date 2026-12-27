@@ -83,6 +83,6 @@ export const sortTypes = [
 
 // Global avatar image.
 export const avatarPlaceholderUrl =
-  "https://img.freepik.com/free-psd/3d-illustration-person-with-sunglasses_23-2149436188.jpg";
+  "https://oms.eany.io/assets/images/undraw/space-exploration-sy213vn.svg";
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
