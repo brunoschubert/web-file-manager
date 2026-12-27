@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Input } from "./ui/input";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useDebounce } from "use-debounce";
 import { getFiles } from "@/lib/actions/file.actions";
@@ -14,11 +14,18 @@ const Search = () => {
   const [query, setQuery] = useState<string>("");
   const [results, setResults] = useState<Models.Document[]>([]);
   const [open, setOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   const path = usePathname();
 
   const [debouncedQuery] = useDebounce(query, 250);
+
+  const closeSearch = () => {
+    setOpen(false);
+    setQuery("");
+    setResults([]);
+  };
 
   const searchParams = useSearchParams();
 
@@ -45,6 +52,29 @@ const Search = () => {
     }
   }, [searchQuery]);
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target as Node)
+      ) {
+        closeSearch();
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeSearch();
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const handleClickItem = (file: Models.Document) => {
     setOpen(false);
     setResults([]);
@@ -55,7 +85,7 @@ const Search = () => {
   };
 
   return (
-    <div className="search">
+    <div className="search" ref={searchRef}>
       <div className="search-input-wrapper">
         <Image
           src="/assets/icons/search.svg"
