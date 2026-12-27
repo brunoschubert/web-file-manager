@@ -134,7 +134,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
                 width={24}
                 height={24}
                 className="ml-2 animate-spin"
-              />
+              ></Image>
             )}
           </Button>
 
@@ -158,7 +158,10 @@ const AuthForm = ({ type }: { type: FormType }) => {
       </Form>
 
       {accountId && (
-        <OTPModal email={form.getValues("email")} accountId={accountId} />
+        <OTPModal
+          email={form.getValues("email")}
+          accountId={accountId}
+        ></OTPModal>
       )}
     </>
   );

@@ -9,10 +9,17 @@ import Image from "next/image";
 
 const ImageThumbnail = ({ file }: { file: Models.Document }) => (
   <div className="file-details-thumbnail">
-    <Thumbnail type={file.type} extension={file.extension} url={file.url} />
+    <Thumbnail
+      type={file.type}
+      extension={file.extension}
+      url={file.url}
+    ></Thumbnail>
     <div className="flex flex-col">
       <p className="subtitle-2 mb-1">{file.name}</p>
-      <FormattedDateTime date={file.$createdAt} className="caption" />
+      <FormattedDateTime
+        date={file.$createdAt}
+        className="caption"
+      ></FormattedDateTime>
     </div>
   </div>
 );
@@ -27,7 +34,7 @@ const DetailRow = ({ label, value }: { label: string; value: string }) => (
 export const FileDetails = ({ file }: { file: Models.Document }) => {
   return (
     <>
-      <ImageThumbnail file={file} />
+      <ImageThumbnail file={file}></ImageThumbnail>
       <div className="space-y-4 px-2 pt-2">
         <DetailRow label="Format:" value={file.extension} />
         <DetailRow label="Size:" value={convertFileSize(file.size)} />
@@ -47,7 +54,7 @@ interface Props {
 export const ShareInput = ({ file, onInputChange, onRemove }: Props) => {
   return (
     <>
-      <ImageThumbnail file={file} />
+      <ImageThumbnail file={file}></ImageThumbnail>
 
       <div className="share-wrapper">
         <p className="subtitle-2 pl-1 text-light-100">
@@ -84,7 +91,7 @@ export const ShareInput = ({ file, onInputChange, onRemove }: Props) => {
                     width={24}
                     height={24}
                     className="remove-icon"
-                  />
+                  ></Image>
                 </Button>
               </li>
             ))}

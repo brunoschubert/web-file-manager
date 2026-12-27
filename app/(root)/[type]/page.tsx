@@ -1,8 +1,13 @@
-import Card from "@/components/Card";
+import React from "react";
 import Sort from "@/components/Sort";
-import { getFiles } from "@/lib/actions/file.actions";
-import { getFileTypesParams } from "@/lib/utils";
+import Card from "@/components/Card";
 import { Models } from "node-appwrite";
+import { getFiles, getTotalSpaceUsed } from "@/lib/actions/file.actions";
+import {
+  convertFileSize,
+  getFileTypesParams,
+  getUsageSummary,
+} from "@/lib/utils";
 
 const Page = async ({ searchParams, params }: SearchParamProps) => {
   const type = ((await params)?.type as string) || "";
@@ -11,7 +16,16 @@ const Page = async ({ searchParams, params }: SearchParamProps) => {
 
   const types = getFileTypesParams(type) as FileType[];
 
-  const files = await getFiles({ types, searchText, sort });
+  const [files, totalSpace] = await Promise.all([
+    getFiles({ types, searchText, sort }),
+    getTotalSpaceUsed(),
+  ]);
+
+  const usageSummary = getUsageSummary(totalSpace);
+
+  const categoryUsage = usageSummary.find(
+    (summary) => summary.title.toLowerCase() === type.toLowerCase(),
+  );
 
   return (
     <div className="page-container">
@@ -20,23 +34,29 @@ const Page = async ({ searchParams, params }: SearchParamProps) => {
 
         <div className="total-size-section">
           <p className="body-1">
-            Total: <span className="h5">TBD MB</span>
+            Total:{" "}
+            <span className="h5">
+              {convertFileSize(categoryUsage?.size || 0)}
+            </span>
           </p>
+
           <div className="sort-container">
-            <p className="body-1 hidden text-light-200 sm:block"> Sort by:</p>
-            <Sort></Sort>
+            <p className="body-1 hidden text-light-200 sm:block">Sort by:</p>
+
+            <Sort />
           </div>
         </div>
-        {files.total > 0 ? (
-          <section className="file-list">
-            {files.documents.map((file: Models.Document) => (
-              <Card key={file.$id} file={file}></Card>
-            ))}
-          </section>
-        ) : (
-          <p className="empty-list">No files uploaded</p>
-        )}
       </section>
+
+      {files.total > 0 ? (
+        <section className="file-list">
+          {files.documents.map((file: Models.Document) => (
+            <Card key={file.$id} file={file} />
+          ))}
+        </section>
+      ) : (
+        <p className="empty-list">No files uploaded</p>
+      )}
     </div>
   );
 };

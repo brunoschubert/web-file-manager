@@ -31,7 +31,7 @@ export const Thumbnail = ({
           imageClassName,
           isImage && "thumbnail-image",
         )}
-      />
+      ></Image>
     </figure>
   );
 };

@@ -1,4 +1,7 @@
-<svg width="83" height="82" viewBox="0 0 83 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect opacity="0.2" width="74.8323" height="74.8323" rx="37.4161" fill="#FA7275"/>
-<rect x="32.7383" y="31.1797" width="49.8882" height="49.8882" rx="24.9441" fill="#FA7275"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Bluestore cloud mark</title>
+  <path d="M31 91h67a22 22 0 0 0 2-44 36 36 0 0 0-69-5A25 25 0 0 0 31 91Z" fill="#7046E8"/>
+  <path d="M34 80h63a12 12 0 0 0 1-24 26 26 0 0 0-49-7A15 15 0 0 0 34 80Z" fill="#A98AFF"/>
+  <path d="M46 78a17 17 0 0 1 4-33 25 25 0 0 1 46 11 12 12 0 0 1 1 22Z" fill="#C9B7FF"/>
+  <path d="M47 78h49a12 12 0 0 0 0-24 24 24 0 0 0-45-7 16 16 0 0 0-4 31Z" fill="#9B76F5"/>
 </svg>

@@ -99,7 +99,7 @@ const FileUploader = ({ ownerId, accountId, className }: Props) => {
                     type={type}
                     extension={extension}
                     url={convertFileToUrl(file)}
-                  />
+                  ></Thumbnail>
                   <div className="preview-item-loader">
                     <p className="preview-item-name">{file.name}</p>
                     <Image
@@ -107,7 +107,7 @@ const FileUploader = ({ ownerId, accountId, className }: Props) => {
                       width={80}
                       height={26}
                       alt="Loader"
-                    />
+                    ></Image>
                   </div>
                 </div>
                 <Image
@@ -116,7 +116,7 @@ const FileUploader = ({ ownerId, accountId, className }: Props) => {
                   height={24}
                   alt="Remove"
                   onClick={(e) => handleRemoveFile(e, file.name)}
-                />
+                ></Image>
               </li>
             );
           })}
