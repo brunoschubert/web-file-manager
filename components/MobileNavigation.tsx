@@ -41,7 +41,7 @@ const MobileNavigation = ({
         width={120}
         height={52}
         className="h-auto"
-      />
+      ></Image>
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger>
@@ -61,7 +61,7 @@ const MobileNavigation = ({
                 width={44}
                 height={44}
                 className="header-user-avatar"
-              />
+              ></Image>
               <div className="sm:hidden lg:block">
                 <p className="subtitle-2 capitalize">{fullName}</p>
                 <p className="caption">{email}</p>
@@ -89,7 +89,7 @@ const MobileNavigation = ({
                         "nav-icon",
                         pathname === url && "nav-icon-active",
                       )}
-                    />
+                    ></Image>
                     <p>{name}</p>
                   </li>
                 </Link>
@@ -115,7 +115,7 @@ const MobileNavigation = ({
                 alt="logo"
                 width={24}
                 height={24}
-              />
+              ></Image>
               <p>Logout</p>
             </Button>
           </div>

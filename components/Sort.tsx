@@ -23,7 +23,7 @@ const Sort = () => {
       <SelectTrigger className="sort-select">
         <SelectValue placeholder={sortTypes[0].value} />
       </SelectTrigger>
-      <SelectContent className="sort-select-content bg-white">
+      <SelectContent className="sort-select-content bg-surface">
         {sortTypes.map((sort) => (
           <SelectItem
             key={sort.label}

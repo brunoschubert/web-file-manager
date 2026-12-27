@@ -69,7 +69,7 @@ const OTPModal = ({
               height={20}
               onClick={() => setIsOpen(false)}
               className="otp-close-button"
-            />
+            ></Image>
           </AlertDialogTitle>
           <AlertDialogDescription className="subtitle-2 text-center text-light-100">
             We&apos;ve sent a code to{" "}
@@ -103,7 +103,7 @@ const OTPModal = ({
                   width={24}
                   height={24}
                   className="ml-2 animate-spin"
-                />
+                ></Image>
               )}
             </AlertDialogAction>
 
